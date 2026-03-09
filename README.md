@@ -1,1 +1,58 @@
-Resenha: Arquitetura de Microsserviços 🚀Autor: Pedro Marçal BallesterosCurso: Engenharia de SoftwareData: 09 de Março de 2026Objetivo: Análise comparativa entre o artigo seminal de Fowler/Lewis e o material acadêmico do Prof. Marco Tulio Valente.📚 Referências AnalisadasObraAutoresLinkMicroservices: a definition of this new architectural termMartin Fowler & James LewisAcessarEngenharia de Software Moderna (Cap. 7)Marco Tulio ValenteAcessar🧠 IntroduçãoEsta resenha explora a transição dos sistemas monolíticos para os microsserviços, analisando os princípios culturais e técnicos que sustentam essa arquitetura. Enquanto Fowler e Lewis definem a filosofia por trás do movimento, o Prof. Valente sistematiza os desafios práticos de implementação sob a ótica da Engenharia de Software Moderna.🛠️ Análise Técnica1. A Visão de Fowler e Lewis (O "Manifesto")Fowler foca na descentralização. A ideia central não é apenas tecnológica, mas organizacional:Lei de Conway: Organizar times por capacidade de negócio (ex: Checkout, Inventory) e não por tecnologia (ex: DBA, Frontend).Persistência Poliglota: Cada serviço é dono do seu banco de dados, permitindo usar NoSQL para um e Relacional para outro conforme a necessidade.Governança: A autonomia dos times é o motor da agilidade.2. A Visão de Valente (A Prática)Valente traz o rigor necessário para a sustentabilidade do sistema:Independência de Implantação: O diferencial real de um microsserviço é poder atualizá-lo sem interferir nos demais.Ecossistema: Introduz padrões fundamentais como API Gateway (ponto único de entrada) e Service Discovery.Observabilidade: Enfatiza que, em sistemas distribuídos, o monitoramento e o rastreamento de requisições (Tracing) são obrigatórios, não opcionais.⚖️ Pontos de Convergência e AlertasAmbos os autores concordam que microsserviços aumentam a complexidade. Os principais desafios destacados são:Consistência Eventual: Abandonar transações ACID globais exige lidar com dados que podem levar milissegundos para se sincronizar.Custo Operacional: O chamado "Microservice Premium". Se o seu time é pequeno e o domínio simples, o monólito ainda é a melhor escolha.Complexidade de Rede: Falhas parciais e latência tornam o desenvolvimento mais difícil.🏁 ConclusãoComo estudante de Engenharia de Software, a principal lição extraída é que a arquitetura de microsserviços é uma ferramenta de escala organizacional. Ela resolve o problema de centenas de desenvolvedores trabalhando no mesmo código, mas introduz a carga de gerenciar um sistema distribuído. A escolha deve ser pragmática: adote microsserviços para ganhar independência, mas esteja pronto para pagar o preço em infraestrutura e complexidade de código.🛠️ Tecnologias Relacionadas (Conforme as obras)Comunicação: REST, gRPC, RabbitMQ/Kafka.Padrões: Circuit Breaker, Saga, API Gateway.Infra: Docker, Kubernetes, CI/CD.
+# Resenha Acadêmica: Arquitetura de Microsserviços 🚀
+
+**Estudante:** Pedro Marçal Ballesteros  
+**Curso:** Engenharia de Software  
+
+---
+
+## 📖 Introdução e Referências
+
+Esta resenha analisa a evolução e os fundamentos da arquitetura de microsserviços, baseando-se em duas obras fundamentais para a engenharia de software contemporânea:
+
+1.  **FOWLER, Martin; LEWIS, James.** *Microservices: a definition of this new architectural term*. [martinfowler.com](https://martinfowler.com/articles/microservices.html), 2014.
+2.  **VALENTE, Marco Tulio.** *Engenharia de Software Moderna*. [Capítulo 7: Microsserviços](https://engsoftmoderna.info/cap7.html). Edição do Autor, 2020.
+
+---
+
+## 🔍 Desenvolvimento
+
+### 1. O Paradigma de Fowler e Lewis: A Cultura da Descentralização
+O artigo de Fowler e Lewis é o marco zero da arquitetura. Eles definem microsserviços não por restrições técnicas rígidas, mas por um conjunto de **características comuns**:
+
+* **Componentização via Serviços:** Diferente de bibliotecas, serviços são unidades independentes que se comunicam via rede (APIs leves).
+* **Organização em torno de Negócios:** Seguindo a **Lei de Conway**, os times deixam de ser silos tecnológicos (DBA, Backend, Frontend) para se tornarem times multidisciplinares focados em domínios de negócio (ex: Pagamentos, Catálogo).
+* **Persistência Poliglota:** Cada serviço gerencia seu próprio banco de dados, permitindo a escolha da tecnologia mais eficiente para cada caso de uso.
+
+[Image of microservices architecture vs monolithic architecture]
+
+### 2. A Visão de Marco Tulio Valente: Rigor e Prática
+O Prof. Valente traz uma sistematização acadêmica essencial para o desenvolvimento de software produtivo. Ele destaca que a essência do microsserviço é a **Independência de Implantação** (*Deployment Independent*).
+
+* **Comunicação e Resiliência:** Valente detalha a transição do monólito para sistemas distribuídos, alertando para a falibilidade da rede. Ele introduz conceitos como **API Gateway** e a necessidade de protocolos síncronos (HTTP/gRPC) versus assíncronos (Mensageria).
+* **Observabilidade:** Um ponto forte do texto é a ênfase em monitoramento, logs centralizados e *Distributed Tracing*, ferramentas vitais para depurar um sistema onde uma única requisição percorre múltiplos serviços.
+
+---
+
+## ⚖️ Análise Crítica: O "Microservices Premium"
+
+Ambos os autores convergem em um ponto de extrema relevância para a Engenharia de Software: **microsserviços introduzem uma complexidade significativa.**
+
+| Desafio | Descrição |
+| :--- | :--- |
+| **Custo Operacional** | Exige maturidade em DevOps, automação e infraestrutura (CI/CD). |
+| **Consistência de Dados** | A transição de transações ACID para **Consistência Eventual** aumenta a complexidade do código. |
+| **Granularidade** | O risco de criar microsserviços "pequenos demais" (nanoserviços), gerando overhead de rede sem benefícios reais. |
+
+Fowler introduz o conceito de *Microservice Premium*: o custo inicial é alto e só se paga quando a complexidade do domínio ou a escala do time tornam o monólito impossível de gerenciar.
+
+---
+
+## 🎯 Conclusão
+
+A arquitetura de microsserviços não é uma solução universal, mas uma estratégia de **escalabilidade organizacional**. Enquanto Fowler nos oferece os princípios ideológicos de autonomia e agilidade, Valente fornece o mapa técnico para evitar as armadilhas da rede e da consistência de dados. 
+
+Como estudante de Engenharia de Software, compreendo que a escolha arquitetural deve ser guiada pelo pragmatismo: **microsserviços são ferramentas para gerenciar escala, não objetivos em si mesmos.**
+
+---
+
+>
